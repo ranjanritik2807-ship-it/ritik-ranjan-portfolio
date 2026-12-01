@@ -633,18 +633,10 @@
     container.innerHTML = "";
 
     const primaryVideoPills = [
-      { label: "Remotion (React / 3D)", toolId: "vid-remotion" },
+      { label: "Remotion", toolId: "vid-remotion" },
       { label: "ComfyUI", toolId: "vid-comfyui" },
       { label: "Google Flow", toolId: "vid-flow" },
-      { label: "ElevenLabs & F5-TTS", toolId: "vid-voice" },
-      { label: "TypeScript", toolId: null },
-      { label: "Three.js", toolId: null },
-      { label: "Spring Physics", toolId: null },
-      { label: "2D/3D Compositing", toolId: null },
-      { label: "Kinetic Captions", toolId: null },
-      { label: "Python + FFmpeg", toolId: null },
-      { label: "60fps 9:16 Mastering", toolId: null },
-      { label: "@GAME.CURIOUS", toolId: null }
+      { label: "ElevenLabs & F5-TTS", toolId: "vid-voice" }
     ];
 
     primaryVideoPills.forEach((item) => {

@@ -639,6 +639,51 @@ a.cred-tag:active {
   margin-bottom: 6px;
 }
 
+.brand-spotlight {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.brand-spotlight-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.brand-spotlight-head img {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  object-position: center 62%;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.brand-spotlight-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.brand-spotlight-handle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.brand-spotlight-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
 .tile-desc {
   font-size: 0.9rem;
   color: var(--ink-muted);

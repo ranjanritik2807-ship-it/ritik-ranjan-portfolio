@@ -565,7 +565,7 @@ window.PORTFOLIO_DATA = {
     workflowPipelines: [
       {
         id: "vid-remotion",
-        title: "Remotion (React / TS / Three.js)",
+        title: "Remotion Motion Graphics",
         subtitle: "Programmatic 2D/3D motion graphics, spring physics, rigs & zero-black-frame transitions",
         tag: "Core Video Engine",
         points: [
@@ -610,13 +610,12 @@ window.PORTFOLIO_DATA = {
       }
     ],
     skills: [
-      { name: "Remotion (React / TypeScript / Three.js)", level: 95 },
-      { name: "Programmatic 2D/3D Motion Compositing", level: 95 },
+      { name: "Remotion Motion Graphics & Compositing", level: 95 },
+      { name: "AI Video Direction (Google Flow)", level: 90 },
       { name: "ComfyUI (Character Locks & Keyframes)", level: 90 },
-      { name: "ElevenLabs & Local F5-TTS Voice Cloning", level: 90 },
-      { name: "Google Flow (AI Video Generation)", level: 88 },
-      { name: "9:16 Retention Pacing & Kinetic Captions", level: 90 },
-      { name: "Python & FFmpeg Mastering Pipelines", level: 85 }
+      { name: "ElevenLabs & F5-TTS Voiceover / SFX", level: 90 },
+      { name: "9:16 Social Storytelling & Hook Pacing", level: 92 },
+      { name: "Mascot & Brand Identity (Game.Curious)", level: 90 }
     ]
   }
 };
