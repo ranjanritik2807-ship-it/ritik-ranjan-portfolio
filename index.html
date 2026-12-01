@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E3E7EE" />
+  <title>Ritik Ranjan — Game Technical Artist</title>
+  <meta
+    name="description"
+    content="Portfolio of Ritik Ranjan, Game Technical Artist with 6+ years of experience and 21 shipped titles across Godot 3.x, Unity, AI-assisted tooling, Spine 2D, and WebGL."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ritik Ranjan home">
+        <span class="brand-name">Ritik Ranjan</span>
+      </a>
+
+      <div class="mode-switcher" role="tablist" aria-label="Portfolio mode">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="tech-art">
+          <span>Game Tech Art</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="ai-videos">
+          <span>AI Video &amp; Reels</span>
+          <span class="mode-badge">6</span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="nav-tech-art" aria-label="Game Technical Artist navigation">
+        <a href="#showcase">Highlights</a>
+        <a href="#archive">Shipped games</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <nav class="site-nav" id="nav-ai-videos" aria-label="AI Video navigation" hidden>
+        <a href="#video-hero">Overview</a>
+        <a href="#reels-showcase">Reels</a>
+        <a href="#video-workflow">Workflow</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-inset btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+          </svg>
+          <span>Résumé</span>
+        </a>
+        <a href="#contact" class="btn btn-primary btn-sm">Get in touch</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-mode-bar" role="tablist" aria-label="Switch portfolio section">
+      <div class="container mobile-mode-inner">
+        <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="tech-art">
+          <span>Game Tech Art</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="ai-videos">
+          <span>AI Video &amp; Reels</span>
+          <span class="mode-badge">6</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <div id="mobile-links-tech-art" class="mobile-links-group">
+          <a href="#showcase">Highlights</a>
+          <a href="#archive">Shipped games</a>
+          <a href="#pipeline">Pipeline &amp; skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div id="mobile-links-ai-videos" class="mobile-links-group" hidden>
+          <a href="#video-hero">Overview</a>
+          <a href="#reels-showcase">AI video reels</a>
+          <a href="#video-workflow">Workflow &amp; skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-primary">Download résumé</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="view-tech-art" class="portfolio-view">
+    <!-- HERO BENTO GRID -->
+    <section class="bento-hero-section" id="showcase" aria-label="Introduction and highlights">
+      <div class="container">
+        <div class="bento-grid">
+          <!-- TILE 1: INTRO & CTAs -->
+          <div class="bento-card tile-intro">
+            <div>
+              <h1 class="hero-title">
+                Ritik Ranjan<span class="title-break">Game technical artist</span>
+              </h1>
+
+              <div class="hero-credentials" aria-label="Experience and shipped games">
+                <a href="#experience" class="cred-tag cred-tag-dark">
+                  <strong>6+ Years</strong>
+                  <span>Experience</span>
+                </a>
+                <a href="#archive" class="cred-tag cred-tag-accent">
+                  <strong>21+ Shipped</strong>
+                  <span>Games</span>
+                </a>
+                <span class="cred-tag cred-tag-tinted">
+                  <strong>100M+</strong>
+                  <span>Player Reach</span>
+                </span>
+              </div>
+              <p class="hero-lead">
+                I sit between the art team and the engineers. For six years my job has been to take studio art and get it running cleanly on phones, PCs, WebGL, and multi-screen slot cabinets—writing GDScript and C# editor tools, wiring up custom shaders and Spine animation, and cutting VRAM and draw calls until the build fits.
+              </p>
+              <p class="hero-note">
+                Strongest in Unity, Godot 3.x, and agentic AI tooling (Antigravity, Codex, Gemini) for building plugins and shaders faster. Currently at Zitro; open to full-time roles and consulting.
+              </p>
+            </div>
+
+            <div class="hero-cta">
+              <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+                </svg>
+                <span>Download résumé</span>
+              </a>
+              <button type="button" class="btn btn-inset" data-copy="ranjanritik2807@gmail.com" data-label="Email">
+                <span>ranjanritik2807@gmail.com</span>
+              </button>
+              <a
+                href="https://www.linkedin.com/in/ritik-ranjan-194ba620b"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-inset"
+              >
+                <span>LinkedIn ↗</span>
+              </a>
+              <a href="#archive" class="btn btn-inset">
+                <span>21+ shipped games ↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- TILE 2: PORTRAIT & METADATA -->
+          <aside class="bento-card tile-photo" aria-label="Profile overview">
+            <figure class="hero-portrait">
+              <img
+                src="assets/ProfilePicture.jpg"
+                alt="Ritik Ranjan"
+                width="420"
+                height="440"
+                fetchpriority="high"
+              />
+              <figcaption class="photo-meta">
+                <span class="photo-location">Based in India</span>
+                <span class="photo-stat-pill">6+ Yrs · 21+ Shipped</span>
+              </figcaption>
+            </figure>
+          </aside>
+
+          <!-- TILE 3: FLAGSHIP RELEASES -->
+          <section class="bento-card tile-highlights" aria-labelledby="highlights-heading">
+            <div class="tile-head">
+              <h2 id="highlights-heading">Flagship releases</h2>
+              <div class="rail-controls" aria-label="Carousel controls">
+                <button type="button" class="icon-btn" id="rail-prev" aria-label="Scroll previous flagship releases">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="rail-next" aria-label="Scroll next flagship releases">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="featured-rail" id="featured-rail" tabindex="0" aria-label="Flagship releases carousel"></div>
+          </section>
+
+          <!-- TILE 4: ENGINES, DCC & AI STACK -->
+          <section class="bento-card tile-stack" aria-labelledby="stack-heading">
+            <div>
+              <h2 id="stack-heading">Engines, DCC &amp; AI stack</h2>
+              <p class="tile-desc">
+                Click any solid blue tag to inspect how I use it in production.
+              </p>
+              <div class="pill-cloud" id="hero-stack-pills"></div>
+            </div>
+
+            <a href="#pipeline" class="stack-more-link">
+              <span>Inspect pipeline details &amp; full skills ↓</span>
+            </a>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 21 SHIPPED GAMES BENTO GALLERY -->
+    <section class="section" id="archive" aria-labelledby="archive-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="archive-heading">All shipped games</h2>
+            <p class="section-desc">
+              21+ titles shipped across Zitrogames, Cympl Studios, GSN Games, and MPL. Filter by studio or search by name.
+            </p>
+          </div>
+          <div class="archive-count" id="archive-count" aria-live="polite">21 of 21 games</div>
+        </div>
+
+        <div class="archive-toolbar">
+          <div class="filter-group" id="studio-filters" role="tablist" aria-label="Filter games by studio"></div>
+
+          <label class="search-field">
+            <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="game-search"
+              placeholder="Search shipped games..."
+              autocomplete="off"
+              aria-label="Search shipped games"
+            />
+          </label>
+        </div>
+
+        <div class="archive-grid" id="archive-grid"></div>
+        <div class="empty-state" id="archive-empty" hidden>
+          <p>No shipped titles match your current filter.</p>
+          <button type="button" class="btn btn-inset btn-sm" id="reset-filters">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL PIPELINE & SKILLS -->
+    <section class="section section-alt" id="pipeline" aria-labelledby="pipeline-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="pipeline-heading">How I work</h2>
+            <p class="section-desc">
+              The engines and tools I work in every day, and what I build with them. Pick any row for details.
+            </p>
+          </div>
+        </div>
+
+        <div class="pipeline-layout">
+          <div class="bento-card">
+            <h3 class="sub-heading">Engines and tools</h3>
+            <div class="tool-list" id="tool-list"></div>
+          </div>
+
+          <div class="bento-card">
+            <div class="skills-header">
+              <h3 class="sub-heading">Skills</h3>
+              <div class="segmented-tabs" id="skill-tabs" role="tablist" aria-label="Skill categories">
+                <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-skill-tab="softwares">
+                  Softwares
+                </button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-skill-tab="languages">
+                  Scripting
+                </button>
+                <button type="button" class="seg-tab" role="tab" aria-selected="false" data-skill-tab="ai">
+                  AI tools
+                </button>
+              </div>
+            </div>
+
+            <div class="skills-panel" id="skills-panel" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, ABOUT & EDUCATION -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="experience-heading">Where I've worked</h2>
+            <p class="section-desc">
+              Three studios since 2020, from texture passes as an intern to building slot frameworks today.
+            </p>
+          </div>
+        </div>
+
+        <div class="experience-layout">
+          <div class="timeline-list" id="experience-list"></div>
+
+          <aside class="about-education-stack">
+            <div class="bento-card">
+              <h3 class="sub-heading">About me</h3>
+              <p class="body-copy">
+                I like both halves of this job: making shaders, VFX, and animations look right, and building the tools so they actually run on target hardware. Day to day I work in Godot 3.x (GDScript) and Unity (URP, Built-in, HDRP, C#), use agentic AI tools like Antigravity, Codex, and Gemini to turn multi-day plugin and shader tasks into quick internal tools, and explore Unreal Engine (Blueprints, Material Editor, Niagara, UMG) for R&amp;D.
+              </p>
+            </div>
+
+            <div class="bento-card">
+              <h3 class="sub-heading">Education</h3>
+              <div class="edu-title">Birmingham City University</div>
+              <div class="edu-meta">Graduation (BCU)</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- AI VIDEO CREATOR & MOTION EDITOR VIEW -->
+    <div id="view-ai-videos" class="portfolio-view" hidden>
+      <section class="bento-hero-section" id="video-hero" aria-label="AI Video Creator and Motion Editor overview">
+        <div class="container">
+          <div class="bento-grid">
+            <!-- TILE 1: INTRO & CTAs -->
+            <div class="bento-card tile-intro">
+              <div>
+                <h1 class="hero-title">
+                  Ritik Ranjan<span class="title-break">AI video creator &amp; motion editor</span>
+                </h1>
+
+                <div class="hero-credentials" aria-label="AI video credentials">
+                  <a href="#reels-showcase" class="cred-tag cred-tag-dark">
+                    <strong>6 Shipped</strong>
+                    <span>9:16 Reels</span>
+                  </a>
+                  <a href="#video-workflow" class="cred-tag cred-tag-accent">
+                    <strong>Remotion + AI</strong>
+                    <span>2D/3D Pipeline</span>
+                  </a>
+                  <span class="cred-tag cred-tag-tinted">
+                    <strong>@GAME.CURIOUS</strong>
+                    <span>Showreel</span>
+                  </span>
+                </div>
+
+                <p class="hero-lead">
+                  I create vertical 9:16 reels, game promos, and motion explainers by pairing programmatic 2D/3D compositing in Remotion (React, TypeScript, Three.js) with ComfyUI, Google Flow, ElevenLabs, and local F5-TTS voice cloning.
+                </p>
+                <p class="hero-note">
+                  Built for game studios needing launch/UA trailers and creators or brands looking for high-retention AI motion reels—showcased through my original @GAME.CURIOUS series.
+                </p>
+              </div>
+
+              <div class="hero-cta">
+                <a href="#reels-showcase" class="btn btn-primary">
+                  <span>Watch 6 reels ↓</span>
+                </a>
+                <a href="#contact" class="btn btn-inset">
+                  <span>Book a reel / edit</span>
+                </a>
+                <button type="button" class="btn btn-inset" data-copy="ranjanritik2807@gmail.com" data-label="Email">
+                  <span>ranjanritik2807@gmail.com</span>
+                </button>
+                <button type="button" class="btn btn-inset" data-mode="tech-art">
+                  <span>← Game Tech Art</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- TILE 2: AI VIDEO STACK -->
+            <section class="bento-card tile-video-stack" aria-labelledby="video-stack-heading">
+              <div>
+                <h2 id="video-stack-heading">AI video &amp; editing stack</h2>
+                <p class="tile-desc">
+                  Click any solid blue tag to inspect how I use it in video production.
+                </p>
+                <div class="pill-cloud" id="video-stack-pills"></div>
+              </div>
+
+              <a href="#video-workflow" class="stack-more-link">
+                <span>Inspect workflow &amp; skills ↓</span>
+              </a>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9:16 REELS SHOWCASE GRID -->
+      <section class="section" id="reels-showcase" aria-labelledby="reels-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="reels-heading">AI video &amp; motion reels</h2>
+              <p class="section-desc">
+                Six 1080×1920 vertical reels from @GAME.CURIOUS—combining coded Remotion 2D/3D motion graphics with ComfyUI, Google Flow, ElevenLabs, and F5-TTS. Hover to preview or click any reel to watch with sound and see how it was built.
+              </p>
+            </div>
+            <div class="archive-count" id="reels-count" aria-live="polite">6 of 6 reels</div>
+          </div>
+
+          <div class="archive-toolbar">
+            <div class="filter-group" id="reel-filters" role="tablist" aria-label="Filter reels by category"></div>
+          </div>
+
+          <div class="reels-grid" id="reels-grid"></div>
+        </div>
+      </section>
+
+      <!-- AI VIDEO WORKFLOW & SKILLS -->
+      <section class="section section-alt" id="video-workflow" aria-labelledby="video-workflow-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="video-workflow-heading">How I build AI reels</h2>
+              <p class="section-desc">
+                Programmatic motion graphics in Remotion paired with AI visual, video, and voice tools. Pick any row for details.
+              </p>
+            </div>
+          </div>
+
+          <div class="pipeline-layout">
+            <div class="bento-card">
+              <h3 class="sub-heading">Video pipeline &amp; tools</h3>
+              <div class="tool-list" id="video-tool-list"></div>
+            </div>
+
+            <div class="bento-card">
+              <h3 class="sub-heading">AI video &amp; editing skills</h3>
+              <div class="skills-panel" id="video-skills-panel"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="section section-alt contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="bento-card contact-shell">
+          <div class="contact-intro">
+            <h2 id="contact-heading">Say hello</h2>
+            <p class="section-desc">
+              I'm open to full-time technical art roles and select freelance work—Godot 3.x or Unity pipelines, Spine 2D &amp; shaders, or programmatic Remotion + AI video reels for game launches and creators. Email is the quickest way to reach me.
+            </p>
+            <div class="contact-actions">
+              <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+                </svg>
+                <span>Download résumé</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ritik-ranjan-194ba620b"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-inset"
+              >
+                <span>LinkedIn ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-channels">
+            <button type="button" class="channel-row" data-copy="ranjanritik2807@gmail.com" data-label="Email">
+              <span class="channel-label">Email</span>
+              <span class="channel-value">ranjanritik2807@gmail.com</span>
+              <span class="channel-action">Copy</span>
+            </button>
+
+            <button type="button" class="channel-row" data-copy="+918919833747" data-label="Phone number">
+              <span class="channel-label">Phone</span>
+              <span class="channel-value">+91 8919833747</span>
+              <span class="channel-action">Copy</span>
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/ritik-ranjan-194ba620b"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-row"
+            >
+              <span class="channel-label">LinkedIn</span>
+              <span class="channel-value">linkedin.com/in/ritik-ranjan</span>
+              <span class="channel-action">Open ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Ritik Ranjan — Game Technical Artist</span>
+      <span class="footer-meta">India · Mobile, PC &amp; WebGL</span>
+    </div>
+  </footer>
+
+  <!-- INLINE YOUTUBE TRAILER LIGHTBOX -->
+  <div
+    class="modal-backdrop"
+    id="trailer-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="trailer-modal-title"
+    hidden
+  >
+    <div class="modal-dialog trailer-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="trailer-modal-title">Game trailer</h3>
+          <p class="modal-sub" id="trailer-modal-studio"></p>
+        </div>
+        <button type="button" class="icon-btn" id="close-trailer-modal" aria-label="Close trailer modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="video-frame-wrap" id="video-frame-wrap"></div>
+      <div class="modal-foot">
+        <a id="trailer-external-link" href="#" target="_blank" rel="noopener noreferrer" class="text-link">
+          Watch on YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERTICAL 9:16 REEL LIGHTBOX PLAYER -->
+  <div
+    class="modal-backdrop"
+    id="reel-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reel-modal-title"
+    hidden
+  >
+    <div class="modal-dialog reel-dialog">
+      <div class="reel-modal-grid">
+        <div class="reel-player-col">
+          <video id="reel-modal-video" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="reel-info-col">
+          <div class="reel-info-head">
+            <div>
+              <h3 id="reel-modal-title">Reel title</h3>
+              <p class="modal-sub" id="reel-modal-meta"></p>
+            </div>
+            <button type="button" class="icon-btn" id="close-reel-modal" aria-label="Close reel player">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="reel-modal-summary" id="reel-modal-summary"></p>
+          <div class="pill-cloud reel-modal-tools" id="reel-modal-tools"></div>
+
+          <div class="reel-breakdown-wrap">
+            <h4 class="reel-breakdown-title">How it was built</h4>
+            <ul class="drawer-points" id="reel-modal-breakdown"></ul>
+          </div>
+
+          <div class="reel-modal-nav">
+            <button type="button" class="btn btn-inset btn-sm" id="reel-prev-btn">← Previous reel</button>
+            <button type="button" class="btn btn-inset btn-sm" id="reel-next-btn">Next reel →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL PIPELINE SLIDE-OVER DRAWER -->
+  <div
+    class="drawer-backdrop"
+    id="tool-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-tag" id="drawer-tag">Pipeline</span>
+          <h3 id="drawer-title">Tool name</h3>
+          <p class="drawer-sub" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="close-tool-drawer" aria-label="Close tool breakdown">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="drawer-points" id="drawer-points"></ul>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
