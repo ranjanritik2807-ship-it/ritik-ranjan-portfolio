@@ -33,12 +33,12 @@
         </button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="ai-videos">
           <span>AI Video &amp; Reels</span>
-          <span class="mode-badge">6</span>
+          <span class="mode-badge">8</span>
         </button>
       </div>
 
       <nav class="site-nav" id="nav-tech-art" aria-label="Game Technical Artist navigation">
-        <a href="#showcase">Highlights</a>
+        <a href="#highlights">Highlights</a>
         <a href="#archive">Shipped games</a>
         <a href="#pipeline">Pipeline</a>
         <a href="#experience">Experience</a>
@@ -82,7 +82,7 @@
         </button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="ai-videos">
           <span>AI Video &amp; Reels</span>
-          <span class="mode-badge">6</span>
+          <span class="mode-badge">8</span>
         </button>
       </div>
     </div>
@@ -90,7 +90,7 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
         <div id="mobile-links-tech-art" class="mobile-links-group">
-          <a href="#showcase">Highlights</a>
+          <a href="#highlights">Highlights</a>
           <a href="#archive">Shipped games</a>
           <a href="#pipeline">Pipeline &amp; skills</a>
           <a href="#experience">Experience</a>
@@ -109,116 +109,77 @@
 
   <main id="main">
     <div id="view-tech-art" class="portfolio-view">
-    <!-- HERO BENTO GRID -->
-    <section class="bento-hero-section" id="showcase" aria-label="Introduction and highlights">
+    <!-- FIRST SCREEN: RECRUITER-FOCUSED INTRO + PORTRAIT -->
+    <section class="hero-section" id="showcase" aria-label="Introduction">
       <div class="container">
-        <div class="bento-grid">
-          <!-- TILE 1: INTRO & CTAs -->
-          <div class="bento-card tile-intro">
-            <div>
-              <h1 class="hero-title">
-                Ritik Ranjan<span class="title-break">Game technical artist</span>
-              </h1>
-
-              <div class="hero-credentials" aria-label="Experience and shipped games">
-                <a href="#experience" class="cred-tag cred-tag-dark">
-                  <strong>6+ Years</strong>
-                  <span>Experience</span>
-                </a>
-                <a href="#archive" class="cred-tag cred-tag-accent">
-                  <strong>21+ Shipped</strong>
-                  <span>Games</span>
-                </a>
-                <span class="cred-tag cred-tag-tinted">
-                  <strong>100M+</strong>
-                  <span>Player Reach</span>
-                </span>
-              </div>
-              <p class="hero-lead">
-                I sit between the art team and the engineers. For six years my job has been to take studio art and get it running cleanly on phones, PCs, WebGL, and multi-screen slot cabinets—writing GDScript and C# editor tools, wiring up custom shaders and Spine animation, and cutting VRAM and draw calls until the build fits.
-              </p>
-              <p class="hero-note">
-                Strongest in Unity, Godot 3.x, and agentic AI tooling (Antigravity, Codex, Gemini) for building plugins and shaders faster. Currently at Zitro; open to full-time roles and consulting.
-              </p>
-            </div>
+        <div class="hero-grid">
+          <div class="hero-intro">
+            <h1 class="hero-title">Ritik Ranjan · Game Technical Artist</h1>
+            <p class="hero-lead">I sit between the art team and the engineers.</p>
+            <p class="hero-sublead">
+              I build editor tools, integrate shaders and Spine animation, and profile games for mobile, WebGL, and multi-screen cabinets.
+            </p>
+            <p class="hero-meta-line">
+              6+ years experience · 21 shipped games · Currently Technical Artist at Zitro
+            </p>
 
             <div class="hero-cta">
-              <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-primary">
+              <a href="#highlights" class="btn btn-primary">
+                <span>View shipped work</span>
+              </a>
+              <a href="assets/Resume_Ritik_Ranjan.pdf" download class="btn btn-inset">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
                 </svg>
                 <span>Download résumé</span>
               </a>
-              <button type="button" class="btn btn-inset" data-copy="ranjanritik2807@gmail.com" data-label="Email">
-                <span>ranjanritik2807@gmail.com</span>
+              <button type="button" class="text-action" data-copy="ranjanritik2807@gmail.com" data-label="Email">
+                ranjanritik2807@gmail.com
               </button>
               <a
                 href="https://www.linkedin.com/in/ritik-ranjan-194ba620b"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-inset"
+                class="text-action"
               >
-                <span>LinkedIn ↗</span>
-              </a>
-              <a href="#archive" class="btn btn-inset">
-                <span>21+ shipped games ↓</span>
+                LinkedIn ↗
               </a>
             </div>
           </div>
 
-          <!-- TILE 2: PORTRAIT & METADATA -->
-          <aside class="bento-card tile-photo" aria-label="Profile overview">
+          <aside class="hero-portrait-card" aria-label="Profile portrait">
             <figure class="hero-portrait">
               <img
                 src="assets/ProfilePicture.jpg"
-                alt="Ritik Ranjan"
-                width="420"
-                height="440"
+                alt="Ritik Ranjan, Game Technical Artist"
+                width="280"
+                height="294"
                 fetchpriority="high"
               />
               <figcaption class="photo-meta">
-                <span class="photo-location">Based in India</span>
-                <span class="photo-stat-pill">6+ Yrs · 21+ Shipped</span>
+                <span>India · Godot 3.x &amp; Unity</span>
+                <a href="#contact" class="photo-contact-link">Contact →</a>
               </figcaption>
             </figure>
           </aside>
-
-          <!-- TILE 3: FLAGSHIP RELEASES -->
-          <section class="bento-card tile-highlights" aria-labelledby="highlights-heading">
-            <div class="tile-head">
-              <h2 id="highlights-heading">Flagship releases</h2>
-              <div class="rail-controls" aria-label="Carousel controls">
-                <button type="button" class="icon-btn" id="rail-prev" aria-label="Scroll previous flagship releases">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M15 6l-6 6 6 6" />
-                  </svg>
-                </button>
-                <button type="button" class="icon-btn" id="rail-next" aria-label="Scroll next flagship releases">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 6l6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="featured-rail" id="featured-rail" tabindex="0" aria-label="Flagship releases carousel"></div>
-          </section>
-
-          <!-- TILE 4: ENGINES, DCC & AI STACK -->
-          <section class="bento-card tile-stack" aria-labelledby="stack-heading">
-            <div>
-              <h2 id="stack-heading">Engines, DCC &amp; AI stack</h2>
-              <p class="tile-desc">
-                Click any solid blue tag to inspect how I use it in production.
-              </p>
-              <div class="pill-cloud" id="hero-stack-pills"></div>
-            </div>
-
-            <a href="#pipeline" class="stack-more-link">
-              <span>Inspect pipeline details &amp; full skills ↓</span>
-            </a>
-          </section>
         </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTION HIGHLIGHTS (ZITRO & CYMPL STUDIOS) -->
+    <section class="section section-highlights" id="highlights" aria-labelledby="highlights-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="highlights-heading">Production highlights</h2>
+            <p class="section-desc">
+              Studio-level technical art contributions across cabinet and mobile production.
+            </p>
+          </div>
+          <a href="#archive" class="text-action">Jump to all shipped games ↓</a>
+        </div>
+
+        <div class="highlights-grid" id="production-highlights"></div>
       </div>
     </section>
 
@@ -229,7 +190,7 @@
           <div>
             <h2 id="archive-heading">All shipped games</h2>
             <p class="section-desc">
-              21+ titles shipped across Zitrogames, Cympl Studios, GSN Games, and MPL. Filter by studio or search by name.
+              Titles shipped across Zitrogames, Cympl Studios, GSN Games, and MPL. Store download badges reflect overall title reach.
             </p>
           </div>
           <div class="archive-count" id="archive-count" aria-live="polite">21 of 21 games</div>
@@ -349,7 +310,7 @@
 
                 <div class="hero-credentials" aria-label="AI video credentials">
                   <a href="#reels-showcase" class="cred-tag cred-tag-dark">
-                    <strong>6 Shipped</strong>
+                    <strong>8 Shipped</strong>
                     <span>9:16 Reels</span>
                   </a>
                   <a href="#video-workflow" class="cred-tag cred-tag-accent">
@@ -372,7 +333,7 @@
 
               <div class="hero-cta">
                 <a href="#reels-showcase" class="btn btn-primary">
-                  <span>Watch 6 reels ↓</span>
+                  <span>Watch 8 reels ↓</span>
                 </a>
                 <a href="#contact" class="btn btn-inset">
                   <span>Book a reel / edit</span>
@@ -417,24 +378,94 @@
         </div>
       </section>
 
-      <!-- 9:16 REELS SHOWCASE GRID -->
+      <!-- 9:16 REEL SHOWROOM (YOUTUBE-WATCH-STYLE) -->
       <section class="section" id="reels-showcase" aria-labelledby="reels-heading">
         <div class="container">
           <div class="section-head">
             <div>
               <h2 id="reels-heading">AI video &amp; motion reels</h2>
               <p class="section-desc">
-                Six 1080×1920 vertical reels from Game.Curious (@GAME.CURIOUS), the social media brand I'm building—combining Remotion motion graphics with ComfyUI, Google Flow, ElevenLabs, and F5-TTS. Hover to preview or click any reel to watch with sound and see how it was built.
+                Select any reel from the playlist to preview it in the phone player and inspect how it was built.
               </p>
             </div>
-            <div class="archive-count" id="reels-count" aria-live="polite">6 of 6 reels</div>
+            <div class="archive-count" id="reels-count" aria-live="polite">8 reels</div>
           </div>
 
-          <div class="archive-toolbar">
-            <div class="filter-group" id="reel-filters" role="tablist" aria-label="Filter reels by category"></div>
-          </div>
+          <div class="showroom-grid" id="reel-showroom">
+            <!-- LEFT TOP: SLIM 9:16 PHONE PLAYER -->
+            <div class="showroom-phone-col">
+              <div class="phone-stage-wrap">
+                <div class="phone-frame">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="phone-screen" id="showroom-screen" tabindex="0" aria-label="Reel player. Swipe or scroll up and down to switch reels.">
+                    <video
+                      id="showroom-video"
+                      controls
+                      playsinline
+                      preload="none"
+                    ></video>
+                    <button
+                      type="button"
+                      class="phone-play-overlay"
+                      id="showroom-play-btn"
+                      aria-label="Play selected reel"
+                    >
+                      <span class="phone-play-circle">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none"></polygon>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
 
-          <div class="reels-grid" id="reels-grid"></div>
+                <div class="phone-nav-rail" aria-label="Previous or next reel">
+                  <button type="button" class="icon-btn phone-nav-btn" id="showroom-prev-btn" aria-label="Previous reel">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 15l6-6 6 6" />
+                    </svg>
+                  </button>
+                  <span class="phone-nav-index" id="showroom-index-label">1 / 8</span>
+                  <button type="button" class="icon-btn phone-nav-btn" id="showroom-next-btn" aria-label="Next reel">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="phone-gesture-hint">Swipe or scroll inside phone for next reel</p>
+            </div>
+
+            <!-- RIGHT: VERTICAL PLAYLIST -->
+            <aside class="showroom-playlist" aria-labelledby="playlist-heading">
+              <div class="playlist-head">
+                <div class="playlist-title-wrap">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h11M4 12h11M4 18h7" />
+                    <polygon points="16,13 21,16 16,19" fill="currentColor" stroke="none" />
+                  </svg>
+                  <h3 id="playlist-heading">Reel playlist</h3>
+                </div>
+                <span class="playlist-meta-count" id="playlist-meta-count">8 reels</span>
+              </div>
+              <div class="playlist-list" id="showroom-playlist-list" role="listbox" aria-label="Select a reel"></div>
+            </aside>
+
+            <!-- LEFT BOTTOM (DESKTOP) / BELOW PLAYLIST (MOBILE): DESCRIPTION -->
+            <div class="showroom-details" id="showroom-details">
+              <div class="showroom-details-head">
+                <h3 class="showroom-title" id="showroom-title">Reel title</h3>
+                <p class="showroom-meta" id="showroom-meta"></p>
+              </div>
+              <div class="reel-variants-bar" id="showroom-variants" hidden></div>
+              <p class="showroom-summary" id="showroom-summary"></p>
+              <div class="exp-tags showroom-tools" id="showroom-tools"></div>
+              <div class="showroom-breakdown-wrap">
+                <h4 class="showroom-breakdown-heading">Brief &amp; workflow</h4>
+                <ul class="showroom-breakdown" id="showroom-breakdown"></ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -586,6 +617,7 @@
           </div>
 
           <p class="reel-modal-summary" id="reel-modal-summary"></p>
+          <div class="reel-variants-bar" id="reel-modal-variants" hidden></div>
           <div class="pill-cloud reel-modal-tools" id="reel-modal-tools"></div>
 
           <div class="reel-breakdown-wrap">

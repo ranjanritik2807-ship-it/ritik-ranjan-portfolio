@@ -62,10 +62,20 @@
   }
 
   function syncModeFromHash() {
+    const params = new URLSearchParams(window.location.search);
+    const reelParam = params.get("reel");
     const hash = (window.location.hash || "").toLowerCase();
-    if (AI_VIDEO_HASHES.has(hash)) {
+
+    if (reelParam || AI_VIDEO_HASHES.has(hash)) {
       setActiveMode("ai-videos", { updateHash: false, scrollTop: false });
-      const targetEl = hash !== "#ai-videos" ? document.querySelector(hash) : null;
+      if (reelParam) {
+        selectShowroomReel(reelParam, { pushHistory: false, animate: false });
+      }
+      const targetEl = reelParam
+        ? document.getElementById("reels-showcase")
+        : hash !== "#ai-videos"
+          ? document.querySelector(hash)
+          : null;
       if (targetEl) {
         requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: "smooth" }));
       }
@@ -147,102 +157,88 @@
     return frag;
   }
 
-  /* ---------- HERO STACK PILLS ---------- */
-  function renderHeroStackPills() {
-    const container = document.getElementById("hero-stack-pills");
-    if (!container) return;
+  /* ---------- PRODUCTION HIGHLIGHTS (ZITRO & CYMPL STUDIOS) ---------- */
+  function renderProductionHighlights() {
+    const container = document.getElementById("production-highlights");
+    if (!container || !data.productionHighlights) return;
     container.innerHTML = "";
 
-    const primaryPills = [
-      { label: "Godot 3.x", toolId: "godot" },
-      { label: "Unity Engine", toolId: "unity" },
-      { label: "AI & Agentic Tooling", toolId: "ai" },
-      { label: "Spine 2D", toolId: "spine" },
-      { label: "Maya & Photoshop", toolId: "maya" },
-      { label: "GDScript", toolId: null },
-      { label: "C#", toolId: null },
-      { label: "HLSL / Shader Graph", toolId: null },
-      { label: "Unreal (R&D)", toolId: null },
-      { label: "Cocos 2D", toolId: null }
-    ];
-
-    primaryPills.forEach((item) => {
-      if (item.toolId) {
-        const tool = data.toolPipelines.find((t) => t.id === item.toolId);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tech-pill";
-        btn.innerHTML = `<span>${item.label}</span><span class="pill-arrow" aria-hidden="true">›</span>`;
-        if (tool) {
-          btn.addEventListener("click", () => openToolDrawer(tool));
-        }
-        container.appendChild(btn);
-      } else {
-        const span = document.createElement("span");
-        span.className = "tech-pill";
-        span.textContent = item.label;
-        container.appendChild(span);
-      }
-    });
-
-    (data.skills.ai || []).forEach((ai) => {
-      const span = document.createElement("span");
-      span.className = "tech-pill";
-      span.textContent = ai.name;
-      container.appendChild(span);
-    });
-  }
-
-  /* ---------- FLAGSHIP RAIL ---------- */
-  function renderFeatured() {
-    const rail = document.getElementById("featured-rail");
-    if (!rail) return;
-
-    const featuredGames = data.games.filter((g) => g.featured);
-    rail.innerHTML = "";
-
-    featuredGames.forEach((game) => {
+    data.productionHighlights.forEach((hl) => {
       const card = document.createElement("article");
-      card.className = "featured-card";
+      card.className = "highlight-card";
 
-      const media = document.createElement("div");
-      media.className = "featured-media";
-      media.innerHTML = `<img src="${game.image}" alt="${game.title}" loading="lazy" />`;
+      const matchedGames = (hl.gameIds || [])
+        .map((id) => data.games.find((g) => g.id === id))
+        .filter(Boolean);
 
-      if (game.badge) {
-        const badge = document.createElement("span");
-        badge.className = "b-game-badge";
-        badge.setAttribute("aria-label", `${game.badge} downloads`);
-        badge.textContent = game.badge;
-        media.appendChild(badge);
-      }
+      const thumbsHtml = matchedGames
+        .map(
+          (g) => `
+          <div class="highlight-thumb">
+            <img src="${g.image}" alt="${g.title} (${g.studio})" loading="lazy" />
+            <span class="highlight-thumb-caption">${g.title}</span>
+          </div>
+        `
+        )
+        .join("");
 
-      const body = document.createElement("div");
-      body.className = "featured-body";
-      body.innerHTML = `
-        <h3 class="game-title">${game.title}</h3>
-        <div class="game-studio">${game.studio}</div>
+      card.innerHTML = `
+        <div class="highlight-head">
+          <div>
+            <h3 class="highlight-title">${hl.studio}</h3>
+            <p class="highlight-scope">${hl.scope}</p>
+          </div>
+        </div>
+
+        <dl class="highlight-case">
+          <div>
+            <dt>Constraint</dt>
+            <dd>${hl.constraint}</dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>${hl.action}</dd>
+          </div>
+          <div>
+            <dt>What it enabled</dt>
+            <dd>${hl.outcome}</dd>
+          </div>
+        </dl>
+
+        <div class="highlight-media-row">
+          ${thumbsHtml}
+        </div>
       `;
 
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-      actions.appendChild(createActionButtons(game));
-      body.appendChild(actions);
+      const actionsWrap = document.createElement("div");
+      actionsWrap.className = "highlight-actions";
+      matchedGames.forEach((g) => {
+        if (g.trailerUrl) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-action chip-action-trailer";
+          btn.innerHTML = `
+            <svg class="icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"></polygon>
+            </svg>
+            <span>${g.title} trailer</span>
+          `;
+          btn.addEventListener("click", () => openTrailerModal(g));
+          actionsWrap.appendChild(btn);
+        } else if (g.primaryUrl) {
+          const link = document.createElement("a");
+          link.href = g.primaryUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "chip-action";
+          link.innerHTML = `<span>${g.title}</span><span aria-hidden="true">↗</span>`;
+          actionsWrap.appendChild(link);
+        }
+      });
 
-      card.append(media, body);
-      rail.appendChild(card);
+      card.appendChild(actionsWrap);
+      container.appendChild(card);
     });
-
-    const prevBtn = document.getElementById("rail-prev");
-    const nextBtn = document.getElementById("rail-next");
-    if (prevBtn && nextBtn) {
-      prevBtn.addEventListener("click", () => {
-        rail.scrollBy({ left: -240, behavior: "smooth" });
-      });
-      nextBtn.addEventListener("click", () => {
-        rail.scrollBy({ left: 240, behavior: "smooth" });
-      });
-    }
   }
 
   /* ---------- ARCHIVE FILTERS & VISUAL BENTO GALLERY ---------- */
@@ -267,13 +263,13 @@
       btn.addEventListener("click", () => {
         state.activeStudio = studio.id;
         renderStudioFilters();
-        renderArchiveGrid();
+        renderArchiveGrid(true);
       });
       container.appendChild(btn);
     });
   }
 
-  function renderArchiveGrid() {
+  function renderArchiveGrid(animate = false) {
     const grid = document.getElementById("archive-grid");
     const empty = document.getElementById("archive-empty");
     const counter = document.getElementById("archive-count");
@@ -294,6 +290,11 @@
     }
 
     grid.innerHTML = "";
+    if (animate) {
+      grid.classList.remove("is-updating");
+      void grid.offsetWidth;
+      grid.classList.add("is-updating");
+    }
     if (filtered.length === 0) {
       if (empty) empty.hidden = false;
       return;
@@ -363,15 +364,10 @@
 
     list.forEach((skill) => {
       const row = document.createElement("div");
-      row.className = "skill-row";
+      row.className = "skill-item";
       row.innerHTML = `
-        <div class="skill-row-head">
-          <span class="skill-name">${skill.name}</span>
-          <span class="skill-pct">${skill.level}%</span>
-        </div>
-        <div class="skill-track" role="progressbar" aria-valuenow="${skill.level}" aria-valuemin="0" aria-valuemax="100" aria-label="${skill.name}">
-          <div class="skill-fill" style="width: ${skill.level}%"></div>
-        </div>
+        <div class="skill-name">${skill.name}</div>
+        <p class="skill-detail">${skill.detail}</p>
       `;
       panel.appendChild(row);
     });
@@ -412,22 +408,19 @@
       trigger.className = "exp-trigger";
       trigger.setAttribute("aria-expanded", String(isOpen));
       trigger.setAttribute("aria-controls", bodyId);
-      const summaryTags = (exp.summary || "")
-        .split("·")
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .map((tag) => `<span class="exp-tag">${tag}</span>`)
-        .join("");
 
       trigger.innerHTML = `
         <div>
           <h3 class="exp-company">${exp.company}</h3>
           <div class="exp-meta">${exp.role} · <span class="exp-period">${exp.period}</span></div>
-          ${summaryTags ? `<div class="exp-tags">${summaryTags}</div>` : ""}
+          <p class="exp-lead">${exp.lead}</p>
         </div>
-        <svg class="icon exp-chevron" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <span class="exp-toggle-label">
+          <span>${isOpen ? "Hide details" : "More details"}</span>
+          <svg class="icon exp-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
       `;
 
       const body = document.createElement("div");
@@ -449,6 +442,8 @@
         card.setAttribute("data-open", String(nextOpen));
         trigger.setAttribute("aria-expanded", String(nextOpen));
         body.hidden = !nextOpen;
+        const lbl = trigger.querySelector(".exp-toggle-label span");
+        if (lbl) lbl.textContent = nextOpen ? "Hide details" : "More details";
       });
 
       card.append(trigger, body);
@@ -659,112 +654,278 @@
     });
   }
 
-  function renderReelFilters() {
-    const container = document.getElementById("reel-filters");
+  /* ---------- REEL SHOWROOM (PHONE PLAYER + PLAYLIST + SHAREABLE URL) ---------- */
+  function renderShowroomPlaylist() {
+    const list = document.getElementById("showroom-playlist-list");
+    const countEl = document.getElementById("reels-count");
+    const metaCountEl = document.getElementById("playlist-meta-count");
     const vp = data.videoPortfolio;
-    if (!container || !vp) return;
-    container.innerHTML = "";
+    if (!list || !vp) return;
 
-    vp.categories.forEach((cat) => {
-      const count =
-        cat.id === "all"
-          ? vp.reels.length
-          : vp.reels.filter((r) => r.category === cat.id).length;
+    const totalText = `${vp.reels.length} reels`;
+    if (countEl) countEl.textContent = totalText;
+    if (metaCountEl) metaCountEl.textContent = totalText;
 
+    list.innerHTML = "";
+    vp.reels.forEach((reel) => {
+      const isSelected = reel.id === state.activeReelId;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.role = "tab";
-      btn.className = `filter-pill${state.activeReelCategory === cat.id ? " active" : ""}`;
-      btn.setAttribute("aria-selected", String(state.activeReelCategory === cat.id));
-      btn.setAttribute("data-reel-cat", cat.id);
-      btn.innerHTML = `<span>${cat.label}</span><span class="pill-count">${count}</span>`;
+      btn.role = "option";
+      btn.className = `playlist-row${isSelected ? " active" : ""}`;
+      btn.setAttribute("aria-selected", String(isSelected));
+      btn.setAttribute("data-reel-id", reel.id);
+
+      const statusIcon = isSelected
+        ? `<svg class="icon playlist-status-icon is-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>`
+        : `<svg class="icon playlist-status-icon is-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,5 19,12 7,19" fill="currentColor" stroke="none" /></svg>`;
+
+      btn.innerHTML = `
+        <span class="playlist-thumb">
+          <img src="${reel.poster}" alt="" loading="lazy" />
+        </span>
+        <span class="playlist-info">
+          <span class="playlist-row-title">${reel.title}</span>
+          <span class="playlist-row-meta">${reel.duration || ""}${reel.fps ? ` · ${reel.fps}` : ""}</span>
+        </span>
+        <span class="playlist-status" aria-hidden="true">${statusIcon}</span>
+      `;
+
       btn.addEventListener("click", () => {
-        state.activeReelCategory = cat.id;
-        renderReelFilters();
-        renderReelsGrid();
+        if (state.activeReelId === reel.id) return;
+        selectShowroomReel(reel.id, { pushHistory: true, animate: true });
       });
-      container.appendChild(btn);
+
+      list.appendChild(btn);
     });
   }
 
-  function renderReelsGrid() {
-    const grid = document.getElementById("reels-grid");
-    const counter = document.getElementById("reels-count");
+  function applyShowroomMedia(reel, variantIndex = 0, { animate = true, direction = "fade" } = {}) {
+    const video = document.getElementById("showroom-video");
+    const playBtn = document.getElementById("showroom-play-btn");
+    const screen = document.getElementById("showroom-screen");
+    if (!video || !reel) return;
+
+    const activeMedia =
+      reel.variants && reel.variants[variantIndex] ? reel.variants[variantIndex] : reel;
+
+    video.pause();
+    video.removeAttribute("src");
+    video.poster = activeMedia.poster;
+    video.src = activeMedia.video;
+    video.load();
+    if (playBtn) playBtn.hidden = false;
+
+    if (animate && screen) {
+      screen.classList.remove("is-switching", "is-wiping-up", "is-wiping-down");
+      void screen.offsetWidth;
+      const cls =
+        direction === "up" ? "is-wiping-up" : direction === "down" ? "is-wiping-down" : "is-switching";
+      screen.classList.add(cls);
+    }
+  }
+
+  function selectShowroomReel(reelId, { pushHistory = false, animate = true, direction = "fade", variantIndex = 0 } = {}) {
     const vp = data.videoPortfolio;
-    if (!grid || !vp) return;
+    if (!vp || !vp.reels.length) return;
+    const idx = vp.reels.findIndex((r) => r.id === reelId);
+    const safeIdx = idx >= 0 ? idx : 0;
+    const reel = vp.reels[safeIdx];
+    state.activeReelId = reel.id;
 
-    const filtered = vp.reels.filter(
-      (r) => state.activeReelCategory === "all" || r.category === state.activeReelCategory
-    );
+    applyShowroomMedia(reel, variantIndex, { animate, direction });
 
-    if (counter) {
-      counter.textContent = `${filtered.length} of ${vp.reels.length} reels`;
+    const indexLabel = document.getElementById("showroom-index-label");
+    if (indexLabel) indexLabel.textContent = `${safeIdx + 1} / ${vp.reels.length}`;
+
+    const titleEl = document.getElementById("showroom-title");
+    const metaEl = document.getElementById("showroom-meta");
+    const summaryEl = document.getElementById("showroom-summary");
+    const toolsEl = document.getElementById("showroom-tools");
+    const breakdownEl = document.getElementById("showroom-breakdown");
+    const variantsWrap = document.getElementById("showroom-variants");
+    const detailsWrap = document.getElementById("showroom-details");
+
+    if (titleEl) titleEl.textContent = reel.title;
+    if (metaEl) metaEl.textContent = `${reel.channel} · ${reel.resolution} · ${reel.fps} · ${reel.duration}`;
+    if (summaryEl) summaryEl.textContent = reel.summary;
+
+    if (variantsWrap) {
+      if (reel.variants && reel.variants.length > 1) {
+        variantsWrap.hidden = false;
+        variantsWrap.innerHTML = "";
+        reel.variants.forEach((v, idx) => {
+          const vBtn = document.createElement("button");
+          vBtn.type = "button";
+          vBtn.className = `reel-variant-btn${idx === variantIndex ? " active" : ""}`;
+          vBtn.textContent = v.label;
+          vBtn.setAttribute("aria-pressed", String(idx === variantIndex));
+          vBtn.addEventListener("click", () => {
+            variantsWrap.querySelectorAll(".reel-variant-btn").forEach((b, i) => {
+              b.classList.toggle("active", i === idx);
+              b.setAttribute("aria-pressed", String(i === idx));
+            });
+            applyShowroomMedia(reel, idx, { animate: true });
+          });
+          variantsWrap.appendChild(vBtn);
+        });
+      } else {
+        variantsWrap.hidden = true;
+        variantsWrap.innerHTML = "";
+      }
     }
 
-    const canHoverPreview =
-      window.matchMedia("(hover: hover)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (toolsEl) {
+      toolsEl.innerHTML = reel.tools.map((t) => `<span class="exp-tag">${t}</span>`).join("");
+    }
+    if (breakdownEl) {
+      breakdownEl.innerHTML = "";
+      reel.breakdown.forEach((pt) => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        breakdownEl.appendChild(li);
+      });
+    }
 
-    grid.innerHTML = "";
-    filtered.forEach((reel) => {
-      const card = document.createElement("article");
-      card.className = "reel-card";
+    if (animate && detailsWrap) {
+      detailsWrap.classList.remove("is-switching");
+      void detailsWrap.offsetWidth;
+      detailsWrap.classList.add("is-switching");
+    }
 
-      const mediaBtn = document.createElement("button");
-      mediaBtn.type = "button";
-      mediaBtn.className = "reel-media";
-      mediaBtn.setAttribute("aria-label", `Watch ${reel.title}`);
-      mediaBtn.innerHTML = `
-        <img class="reel-poster" src="${reel.poster}" alt="${reel.title}" loading="lazy" />
-        <video class="reel-preview-video" src="${reel.video}" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <span class="reel-spec-badge">${reel.fps} · ${reel.duration}</span>
-        <span class="reel-play-badge">
-          <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true">
-            <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"></polygon>
-          </svg>
-          <span>Watch reel</span>
-        </span>
-      `;
+    renderShowroomPlaylist();
 
-      const previewVideo = mediaBtn.querySelector(".reel-preview-video");
-      if (canHoverPreview && previewVideo) {
-        mediaBtn.addEventListener("pointerenter", () => {
-          previewVideo.play().then(() => mediaBtn.classList.add("is-previewing")).catch(() => {});
+    const activeRow = document.querySelector(`#showroom-playlist-list .playlist-row[data-reel-id="${reel.id}"]`);
+    if (activeRow && animate) {
+      activeRow.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    if (pushHistory) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("reel", reel.id);
+      url.hash = "ai-videos";
+      try {
+        history.pushState({ mode: "ai-videos", reelId: reel.id }, "", url.toString());
+      } catch {}
+    }
+  }
+
+  function stepShowroomReel(delta) {
+    const reels = data.videoPortfolio?.reels || [];
+    if (!reels.length) return;
+    const currentIdx = reels.findIndex((r) => r.id === state.activeReelId);
+    const nextIdx = ((currentIdx >= 0 ? currentIdx : 0) + delta + reels.length) % reels.length;
+    const direction = delta > 0 ? "up" : "down";
+    selectShowroomReel(reels[nextIdx].id, { pushHistory: true, animate: true, direction });
+  }
+
+  function initShowroom() {
+    const vp = data.videoPortfolio;
+    if (!vp || !vp.reels.length) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get("reel") || vp.reels[0].id;
+    selectShowroomReel(initialId, { pushHistory: false, animate: false });
+
+    const video = document.getElementById("showroom-video");
+    const playBtn = document.getElementById("showroom-play-btn");
+    const screen = document.getElementById("showroom-screen");
+    const prevBtn = document.getElementById("showroom-prev-btn");
+    const nextBtn = document.getElementById("showroom-next-btn");
+
+    if (video && playBtn) {
+      playBtn.addEventListener("click", () => {
+        playBtn.hidden = true;
+        video.play().catch(() => {
+          playBtn.hidden = false;
         });
-        mediaBtn.addEventListener("pointerleave", () => {
-          mediaBtn.classList.remove("is-previewing");
-          previewVideo.pause();
-        });
+      });
+      video.addEventListener("play", () => {
+        playBtn.hidden = true;
+      });
+      video.addEventListener("ended", () => {
+        playBtn.hidden = false;
+      });
+    }
+
+    prevBtn?.addEventListener("click", () => stepShowroomReel(-1));
+    nextBtn?.addEventListener("click", () => stepShowroomReel(1));
+
+    if (screen) {
+      // Touch swipe up/down (Instagram Reels / Shorts feel), ignoring bottom native video controls
+      let touchStartY = null;
+      let touchStartX = null;
+
+      screen.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          const rect = screen.getBoundingClientRect();
+          if (t.clientY > rect.bottom - 56) return;
+          touchStartY = t.clientY;
+          touchStartX = t.clientX;
+        },
+        { passive: true }
+      );
+
+      screen.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchStartY === null || !e.changedTouches.length) return;
+          const t = e.changedTouches[0];
+          const dy = t.clientY - touchStartY;
+          const dx = t.clientX - touchStartX;
+          touchStartY = null;
+          touchStartX = null;
+          if (Math.abs(dy) >= 42 && Math.abs(dy) > Math.abs(dx)) {
+            stepShowroomReel(dy < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+
+      // Mouse wheel / trackpad scroll inside phone frame
+      let wheelLocked = false;
+      screen.addEventListener(
+        "wheel",
+        (e) => {
+          if (Math.abs(e.deltaY) < 16) return;
+          e.preventDefault();
+          if (wheelLocked) return;
+          wheelLocked = true;
+          stepShowroomReel(e.deltaY > 0 ? 1 : -1);
+          setTimeout(() => {
+            wheelLocked = false;
+          }, 360);
+        },
+        { passive: false }
+      );
+
+      // Keyboard Up/Down arrow support when phone is focused
+      screen.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          stepShowroomReel(1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          stepShowroomReel(-1);
+        }
+      });
+    }
+
+    window.addEventListener("popstate", () => {
+      const p = new URLSearchParams(window.location.search);
+      const rId = p.get("reel");
+      const hash = (window.location.hash || "").toLowerCase();
+      if (rId || AI_VIDEO_HASHES.has(hash)) {
+        setActiveMode("ai-videos", { updateHash: false, scrollTop: false });
+        if (rId) {
+          selectShowroomReel(rId, { pushHistory: false, animate: true });
+        }
+      } else {
+        setActiveMode("tech-art", { updateHash: false, scrollTop: false });
       }
-      mediaBtn.addEventListener("click", () => openReelModal(reel.id));
-
-      const body = document.createElement("div");
-      body.className = "reel-body";
-
-      const title = document.createElement("h3");
-      title.className = "reel-title";
-      title.textContent = reel.title;
-
-      const summary = document.createElement("p");
-      summary.className = "reel-summary";
-      summary.textContent = reel.summary;
-
-      const tools = document.createElement("div");
-      tools.className = "exp-tags reel-tools";
-      tools.innerHTML = reel.tools.map((t) => `<span class="exp-tag">${t}</span>`).join("");
-
-      const actionRow = document.createElement("div");
-      actionRow.className = "card-actions";
-      const openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.className = "chip-action chip-action-trailer";
-      openBtn.innerHTML = `<span>Play &amp; breakdown</span><span aria-hidden="true">›</span>`;
-      openBtn.addEventListener("click", () => openReelModal(reel.id));
-      actionRow.appendChild(openBtn);
-
-      body.append(title, summary, tools, actionRow);
-      card.append(mediaBtn, body);
-      grid.appendChild(card);
     });
   }
 
@@ -815,14 +976,37 @@
   const reelModal = document.getElementById("reel-modal");
   const reelModalVideo = document.getElementById("reel-modal-video");
 
-  function populateReelModal(reel) {
+  function populateReelModal(reel, variantIndex = 0) {
     if (!reel || !reelModalVideo) return;
     state.activeReelId = reel.id;
+
+    const variantsWrap = document.getElementById("reel-modal-variants");
+    const activeMedia =
+      reel.variants && reel.variants[variantIndex] ? reel.variants[variantIndex] : reel;
 
     document.getElementById("reel-modal-title").textContent = reel.title;
     document.getElementById("reel-modal-meta").textContent =
       `${reel.channel} · ${reel.resolution} · ${reel.fps} · ${reel.duration}`;
     document.getElementById("reel-modal-summary").textContent = reel.summary;
+
+    if (variantsWrap) {
+      if (reel.variants && reel.variants.length > 1) {
+        variantsWrap.hidden = false;
+        variantsWrap.innerHTML = "";
+        reel.variants.forEach((v, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `reel-variant-btn${idx === variantIndex ? " active" : ""}`;
+          btn.textContent = v.label;
+          btn.setAttribute("aria-pressed", String(idx === variantIndex));
+          btn.addEventListener("click", () => populateReelModal(reel, idx));
+          variantsWrap.appendChild(btn);
+        });
+      } else {
+        variantsWrap.hidden = true;
+        variantsWrap.innerHTML = "";
+      }
+    }
 
     const toolsEl = document.getElementById("reel-modal-tools");
     toolsEl.innerHTML = reel.tools.map((t) => `<span class="exp-tag">${t}</span>`).join("");
@@ -836,20 +1020,20 @@
     });
 
     reelModalVideo.pause();
-    reelModalVideo.poster = reel.poster;
-    reelModalVideo.src = reel.video;
+    reelModalVideo.poster = activeMedia.poster;
+    reelModalVideo.src = activeMedia.video;
     reelModalVideo.load();
     reelModalVideo.play().catch(() => {});
   }
 
-  function openReelModal(reelId) {
+  function openReelModal(reelId, variantIndex = 0) {
     const vp = data.videoPortfolio;
     if (!reelModal || !vp) return;
     const reel = vp.reels.find((r) => r.id === reelId) || vp.reels[0];
     if (!reel) return;
 
     state.lastFocusedElement = document.activeElement;
-    populateReelModal(reel);
+    populateReelModal(reel, variantIndex);
 
     reelModal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -880,17 +1064,15 @@
     }, 200);
   }
 
-  renderHeroStackPills();
-  renderFeatured();
+  renderProductionHighlights();
   renderStudioFilters();
-  renderArchiveGrid();
+  renderArchiveGrid(false);
   renderToolList();
   initSkillTabs();
   renderExperience();
 
   renderVideoStackPills();
-  renderReelFilters();
-  renderReelsGrid();
+  initShowroom();
   renderVideoWorkflow();
 
   initInteractions();

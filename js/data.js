@@ -33,7 +33,7 @@ window.PORTFOLIO_DATA = {
       title: "Monopoly GO",
       studio: "GSN Games",
       category: "gsn",
-      badge: "100M+",
+      badge: "100M+ downloads",
       featured: true,
       image: "assets/games/monopoly-go.png",
       primaryUrl: "https://play.google.com/store/apps/details?id=com.scopely.monopolygo&pcampaignid=web_share",
@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
       title: "Bingo Bash",
       studio: "GSN Games",
       category: "gsn",
-      badge: "10M+",
+      badge: "10M+ downloads",
       featured: true,
       image: "assets/games/bingo-bash.png",
       primaryUrl: "https://play.google.com/store/apps/details?id=air.com.bitrhymes.bingo&pcampaignid=web_share",
@@ -59,7 +59,7 @@ window.PORTFOLIO_DATA = {
       title: "Masala Express",
       studio: "Cympl Studios",
       category: "cympl",
-      badge: "10M+",
+      badge: "10M+ downloads",
       featured: true,
       image: "assets/games/masala-express.png",
       primaryUrl: "https://play.google.com/store/apps/details?id=com.cympl.masalaexpressgame&pcampaignid=web_share",
@@ -72,7 +72,7 @@ window.PORTFOLIO_DATA = {
       title: "Masala Madness",
       studio: "Cympl Studios",
       category: "cympl",
-      badge: "5M+",
+      badge: "5M+ downloads",
       featured: true,
       image: "assets/games/masala-madness.png",
       primaryUrl: "https://play.google.com/store/apps/details?id=com.cympl.masalamadness&pcampaignid=web_share",
@@ -303,35 +303,91 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
+  productionHighlights: [
+    {
+      id: "zitro-cabinet",
+      studio: "Zitro · Godot cabinet production",
+      scope: "Studio-wide work across 10+ commercial slot titles (Dec 2023 – Present)",
+      constraint:
+        "Restricted casino cabinet GPUs and multi-screen hardware require locked frame rates, tight VRAM budgets, and synchronized display output.",
+      action:
+        "Built GDScript slot frameworks, custom EditorPlugins, and automated localization/asset importers (using Antigravity, Codex, and Gemini to ship internal tooling faster), integrated Spine 2D and custom shaders, and profiled VRAM and draw calls.",
+      outcome:
+        "Kept heavy slot art running cleanly across multi-screen cabinets while cutting art-to-engine handoff friction across 10+ shipped Zitro titles.",
+      gameIds: ["ancient-link", "king-fu-frog"]
+    },
+    {
+      id: "cympl-mobile",
+      studio: "Cympl Studios · Unity mobile production",
+      scope: "Studio-wide mobile optimization & Spine integration (Dec 2021 – Dec 2023)",
+      constraint:
+        "Android and iOS builds faced strict sub-100 MB size limits alongside dense 2D UI, Spine skeletal rigs, and real-time particle VFX.",
+      action:
+        "Owned uGUI/Canvas batching, Spine-Unity rigging and skin/atlas packing, custom Shader Graph/HLSL shaders, and ASTC/ETC2 texture passes audited in Unity Profiler and Frame Debugger.",
+      outcome:
+        "Compressed production builds under 100 MB and resolved alpha-blending and draw-call spikes across live mobile titles including Masala Express and Masala Madness.",
+      gameIds: ["masala-express", "masala-madness"]
+    }
+  ],
+
   skills: {
     softwares: [
-      { name: "Godot Engine (3.x)", level: 95 },
-      { name: "Unity Engine (URP / Built-in / HDRP)", level: 95 },
-      { name: "Spine 2D", level: 85 },
-      { name: "Maya & Photoshop", level: 85 },
-      { name: "Unreal Engine (Blueprints / Niagara R&D)", level: 75 },
-      { name: "Cocos Studio 2D", level: 75 },
-      { name: "Premiere Pro", level: 75 }
+      {
+        name: "Godot Engine (3.x)",
+        detail: "GDScript editor plugins, slot state frameworks, custom shaders, and multi-screen cabinet integration."
+      },
+      {
+        name: "Unity Engine (URP / Built-in / HDRP)",
+        detail: "C# Editor tools, uGUI batching, Spine-Unity, and sub-100 MB mobile/WebGL profiling."
+      },
+      {
+        name: "Spine 2D",
+        detail: "Skeletal rigs, skin/atlas packing, premultiplied alpha fixes, and draw-call budget audits."
+      },
+      {
+        name: "Maya & Photoshop",
+        detail: "ASTC/ETC2 texture passes, sprite atlasing, mesh cleanup, and alpha-fringe fixes."
+      },
+      {
+        name: "Unreal Engine (R&D)",
+        detail: "Blueprints, Material Editor, Niagara VFX, and UMG interface prototyping."
+      },
+      {
+        name: "Cocos Studio 2D & Premiere Pro",
+        detail: "2D UI layout assembly and trailer/motion video finishing."
+      }
     ],
     languages: [
-      { name: "GDScript", level: 90 },
-      { name: "C# (Runtime & Editor Tools)", level: 85 },
-      { name: "Shaders (Godot / HLSL / Shader Graph)", level: 85 },
-      { name: "Java", level: 80 },
-      { name: "HTML / CSS", level: 75 },
-      { name: "RDBMS (MySQL)", level: 70 },
-      { name: "C++", level: 60 }
+      {
+        name: "GDScript",
+        detail: "Daily production slot frameworks, Control/CanvasItem UI systems, EditorPlugins, and importers."
+      },
+      {
+        name: "C# (Runtime & Editor Tools)",
+        detail: "Unity AssetPostprocessors, custom Inspector windows, and runtime UI/animation hooks."
+      },
+      {
+        name: "Shaders (Godot / HLSL / Shader Graph)",
+        detail: "2D/3D visual effects, UI highlights, and mobile/WebGL shader compatibility."
+      },
+      {
+        name: "Java, HTML/CSS, MySQL & C++",
+        detail: "Supporting web portfolio builds, relational data, and foundational systems scripting."
+      }
     ],
     ai: [
-      { name: "Antigravity", level: 90 },
-      { name: "Gemini", level: 90 },
-      { name: "Codex", level: 90 },
-      { name: "ComfyUI", level: 85 },
-      { name: "Leonardo.ai", level: 85 },
-      { name: "Google Flow", level: 80 },
-      { name: "ElevenLabs", level: 80 },
-      { name: "Luma AI", level: 80 },
-      { name: "DeepMotion", level: 75 }
+      {
+        name: "Antigravity, Codex & Gemini",
+        detail: "Daily agentic coding partners to turn multi-day Godot/Unity plugin, importer, and shader tasks into same-day tools."
+      },
+      {
+        name: "ComfyUI & Leonardo.ai",
+        detail: "Style-consistent visual plates, concept exploration, and rapid pre-vis."
+      },
+      {
+        name: "Google Flow, Luma AI, DeepMotion & ElevenLabs",
+        detail: "Motion pre-vis, video generation, and voice/narration workflows."
+      }
     ]
   },
 
@@ -409,9 +465,9 @@ window.PORTFOLIO_DATA = {
       role: "Technical Artist",
       period: "Dec 2023 – Present",
       summary: "Godot 3.x · GDScript · Slot Frameworks · Cabinet Memory",
+      lead: "Build and maintain casino slot frameworks, custom EditorPlugins, and multi-screen cabinet sync in Godot 3.x with GDScript.",
       points: [
-        "Build and maintain casino slot frameworks, state machines, Control / CanvasItem UI layouts, and multi-screen cabinet sync in Godot 3.x with GDScript.",
-        "Create custom EditorPlugins, Inspector tools, and automated localization/asset importers—using agentic AI tooling (Antigravity, Codex, Gemini) to ship internal scripts and shaders faster.",
+        "Create automated localization and asset importers—using agentic AI tooling (Antigravity, Codex, Gemini) to turn multi-day internal tool requests into same-day scripts.",
         "Integrate Spine 2D, AnimationPlayer/AnimationTree timelines, custom shaders, and particle VFX while profiling VRAM, texture atlases, and draw calls for restricted cabinet GPUs."
       ]
     },
@@ -421,10 +477,10 @@ window.PORTFOLIO_DATA = {
       role: "Technical Artist",
       period: "Dec 2021 – Dec 2023",
       summary: "Unity (URP / Built-in) · Spine-Unity · Sub-100MB Builds",
+      lead: "Compressed Android/iOS production builds under 100 MB via ASTC/ETC2 texture passes, sprite atlases, Addressables, and Unity Profiler audits.",
       points: [
         "Owned uGUI / Canvas setup, batching, and UI animation choreography (DOTween / Animator) in Unity, acting as the day-to-day bridge between art and engineering.",
-        "Ran Spine-Unity skeletal animation pipelines, skin/atlas packing, custom Shader Graph / HLSL shaders, and Shuriken VFX while fixing alpha and draw-call issues.",
-        "Compressed production Android/iOS builds under 100 MB using ASTC/ETC2 texture passes, sprite atlases, Addressables / AssetBundles, and Unity Profiler / Frame Debugger audits."
+        "Ran Spine-Unity skeletal animation pipelines, skin/atlas packing, custom Shader Graph / HLSL shaders, and Shuriken VFX while fixing alpha and draw-call issues."
       ]
     },
     {
@@ -433,8 +489,8 @@ window.PORTFOLIO_DATA = {
       role: "Tech Artist (Intern)",
       period: "Mar 2020 – Apr 2021",
       summary: "Unity & WebGL Porting · Texture Optimization",
+      lead: "Executed cross-platform texture compression and atlas optimization passes across live mobile and web titles.",
       points: [
-        "Executed cross-platform texture compression and atlas optimization passes across live mobile and web titles.",
         "Helped port and ship legacy games to WebGL, working through browser memory caps, asset bundle sizes, and shader compatibility."
       ]
     }
@@ -472,6 +528,38 @@ window.PORTFOLIO_DATA = {
         ]
       },
       {
+        id: "ai-training-moods",
+        title: "AI Training Paused? — Same Story, Two Moods",
+        channel: "@GAME.CURIOUS",
+        category: "gaming-tech",
+        duration: "0:20",
+        fps: "30 FPS",
+        resolution: "1080×1920",
+        video: "assets/reels/ai-training-ad.mp4",
+        poster: "assets/reels/ai-training-ad.jpg",
+        variants: [
+          {
+            id: "ad",
+            label: "Ad Edition",
+            video: "assets/reels/ai-training-ad.mp4",
+            poster: "assets/reels/ai-training-ad.jpg"
+          },
+          {
+            id: "emergency",
+            label: "Emergency Cut",
+            video: "assets/reels/ai-training-emergency.mp4",
+            poster: "assets/reels/ai-training-emergency.jpg"
+          }
+        ],
+        summary: "Same 20-second script and beat timing, art-directed in two contrasting moods: a clean cream Ad Edition and a high-urgency crimson Emergency Cut.",
+        tools: ["Remotion", "ElevenLabs", "ComfyUI"],
+        breakdown: [
+          "Kept identical 20-second voiceover, progress-bar animation, and Blip acting beats while swapping the entire visual mood.",
+          "Ad Edition uses a warm cream editorial palette for clean brand/explainer clarity; Emergency Cut shifts to a dark crimson alert grid with glow typography.",
+          "Switch between both cuts above or in the player to compare how lighting, color, and UI framing change the emotional weight of the same story."
+        ]
+      },
+      {
         id: "first-video-game",
         title: "The First Video Game",
         channel: "@GAME.CURIOUS",
@@ -487,6 +575,24 @@ window.PORTFOLIO_DATA = {
           "Rendered at 60fps in 9:16 vertical format with tight hook pacing and frame-accurate motion choreography.",
           "Synthesized custom character-matched narration using a local CUDA F5-TTS voice cloning setup paired with curated SFX.",
           "Combined Google Flow and ComfyUI visual clips into a cohesive Remotion timeline with crisp word-timed captions."
+        ]
+      },
+      {
+        id: "pick-a-door",
+        title: "Pick a Door: How Games Guide You",
+        channel: "@GAME.CURIOUS",
+        category: "psychology",
+        duration: "0:20",
+        fps: "30 FPS",
+        resolution: "1080×1920",
+        video: "assets/reels/pick-a-door.mp4",
+        poster: "assets/reels/pick-a-door.jpg",
+        summary: "Level-design psychology short showing how moving a single warm light steers players toward one door without any arrows.",
+        tools: ["Remotion", "ElevenLabs", "ComfyUI"],
+        breakdown: [
+          "Animated two identical doors in Remotion (React + TypeScript) where only the warm #FFBD72 overhead spotlight shifts from left to right.",
+          "Choreographed Blip's curved low-hover flight arc, sparkle trail, and thinking '?' beat synced to the voiceover.",
+          "Paired speech-envelope-aligned 2-line captions with crisp switch-click SFX to drive viewer retention and comments."
         ]
       },
       {
